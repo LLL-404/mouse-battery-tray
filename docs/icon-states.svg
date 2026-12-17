@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="250" viewBox="0 0 1100 250" role="img" aria-label="托盘图标状态示意：100% 充电、82%、46%、14%、无数据">
+  <defs>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0e1729"/>
+      <stop offset="1" stop-color="#111e35"/>
+    </linearGradient>
+    <filter id="iconShadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+    <g id="icon-base">
+      <circle r="56" fill="#fafafa"/>
+      <circle r="44" fill="none" stroke="#cdcdcd" stroke-width="13"/>
+    </g>
+    <g id="bolt">
+      <path d="M38.5 -52.5 L24.5 -26.3 L42 -26.3 L28 0" fill="none" stroke="#eb9100" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </defs>
+
+  <rect width="1100" height="250" rx="24" fill="url(#card)"/>
+  <text x="42" y="46" fill="#7dd3fc" font-family="'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" letter-spacing="2.4">TRAY ICON STATES</text>
+  <text x="42" y="72" fill="#e6eefc" font-family="'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="20" font-weight="700">托盘图标状态示意</text>
+
+  <g filter="url(#iconShadow)" font-family="Arial, 'Microsoft YaHei', sans-serif" font-weight="800" text-anchor="middle">
+    <!-- 100% 充电中 -->
+    <g transform="translate(135 136)">
+      <use href="#icon-base"/>
+      <circle r="44" fill="none" stroke="#3cb44b" stroke-width="13"/>
+      <text y="12" fill="#20242b" font-size="34">100</text>
+      <use href="#bolt"/>
+    </g>
+    <!-- 82% -->
+    <g transform="translate(342 136)">
+      <use href="#icon-base"/>
+      <circle r="44" fill="none" stroke="#3cb44b" stroke-width="13" stroke-dasharray="226.7 276.5" transform="rotate(-90)"/>
+      <text y="12" fill="#20242b" font-size="34">82</text>
+    </g>
+    <!-- 46% -->
+    <g transform="translate(549 136)">
+      <use href="#icon-base"/>
+      <circle r="44" fill="none" stroke="#f0b41e" stroke-width="13" stroke-dasharray="127.2 276.5" transform="rotate(-90)"/>
+      <text y="12" fill="#20242b" font-size="34">46</text>
+    </g>
+    <!-- 14% -->
+    <g transform="translate(756 136)">
+      <use href="#icon-base"/>
+      <circle r="44" fill="none" stroke="#dc3c32" stroke-width="13" stroke-dasharray="38.7 276.5" transform="rotate(-90)"/>
+      <text y="12" fill="#20242b" font-size="34">14</text>
+    </g>
+    <!-- 无数据 -->
+    <g transform="translate(963 136)">
+      <use href="#icon-base"/>
+      <text y="13" fill="#828282" font-size="34">?</text>
+    </g>
+  </g>
+
+  <g fill="#aab8cf" font-family="'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="14" text-anchor="middle">
+    <text x="135" y="222">100% · 充电中</text>
+    <text x="342" y="222">82% · 电量充足</text>
+    <text x="549" y="222">46% · 中等</text>
+    <text x="756" y="222">14% · 低电量</text>
+    <text x="963" y="222">无数据</text>
+  </g>
+</svg>

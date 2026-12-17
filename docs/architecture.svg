@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="580" viewBox="0 0 1100 580" role="img" aria-label="鼠标电量数据流与架构示意">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0e1729"/>
+      <stop offset="1" stop-color="#111e35"/>
+    </linearGradient>
+    <linearGradient id="state" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c3357"/>
+      <stop offset="1" stop-color="#142744"/>
+    </linearGradient>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#3cb44b"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#f0b41e"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#9fb0c9"/>
+    </marker>
+  </defs>
+
+  <rect width="1100" height="580" rx="24" fill="url(#bg)"/>
+  <text x="44" y="48" fill="#7dd3fc" font-family="'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" letter-spacing="2.4">ARCHITECTURE</text>
+  <text x="44" y="78" fill="#eef4ff" font-family="'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="23" font-weight="700">数据流与模块分工</text>
+  <text x="1056" y="76" text-anchor="end" fill="#8298b7" font-family="'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13">单进程 · 三个工作线程 · 一个托盘窗口</text>
+
+  <!-- 列标题 -->
+  <g fill="#6f86a8" font-family="'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" letter-spacing="1.6">
+    <text x="44" y="122">设备 / 数据源</text>
+    <text x="300" y="122">采集线程</text>
+    <text x="560" y="122">共享状态</text>
+    <text x="820" y="122">UI / 系统集成</text>
+  </g>
+
+  <!-- 设备 / 数据源 -->
+  <g font-family="'Segoe UI', 'Microsoft YaHei', sans-serif">
+    <rect x="40" y="152" width="220" height="92" rx="14" fill="#15233b" stroke="#2d4466"/>
+    <text x="60" y="186" fill="#f2f7ff" font-size="17" font-weight="700">蓝牙鼠标</text>
+    <text x="60" y="211" fill="#9fb3ce" font-size="13">Windows.Devices.Power</text>
+    <text x="60" y="230" fill="#7f95b4" font-size="12">系统电池接口</text>
+
+    <rect x="40" y="278" width="220" height="156" rx="14" fill="#15233b" stroke="#2d4466"/>
+    <text x="60" y="312" fill="#f2f7ff" font-size="17" font-weight="700">2.4G 接收器</text>
+    <text x="60" y="337" fill="#9fb3ce" font-size="13">A8A5 / A8A4 / 1EA7</text>
+    <text x="60" y="361" fill="#7f95b4" font-size="12">vendor HID 集合</text>
+    <text x="60" y="383" fill="#7f95b4" font-size="12">监听 AA 30 / F0 30</text>
+    <text x="60" y="405" fill="#f0b41e" font-size="12">开放 FF01 查询集合</text>
+  </g>
+
+  <!-- 采集线程 -->
+  <g font-family="'Segoe UI', 'Microsoft YaHei', sans-serif">
+    <rect x="300" y="152" width="220" height="92" rx="14" fill="#12263f" stroke="#2f6387"/>
+    <text x="320" y="184" fill="#f2f7ff" font-size="16" font-weight="700">蓝牙电量线程</text>
+    <text x="320" y="208" fill="#9fb3ce" font-size="12">WinRT Battery 查询</text>
+    <text x="320" y="227" fill="#7f95b4" font-size="12">过滤 ACPI 内置电池</text>
+
+    <rect x="300" y="278" width="220" height="72" rx="14" fill="#132a27" stroke="#2c6b4c"/>
+    <text x="320" y="308" fill="#f2f7ff" font-size="16" font-weight="700">HID 监听线程</text>
+    <text x="320" y="331" fill="#9fb3ce" font-size="12">解析电量与充电位</text>
+
+    <rect x="300" y="376" width="220" height="74" rx="14" fill="#2b2515" stroke="#7c6321"/>
+    <text x="320" y="406" fill="#f2f7ff" font-size="16" font-weight="700">FF01 主动查询</text>
+    <text x="320" y="429" fill="#d8c58f" font-size="12">每 8 分钟 + 系统唤醒</text>
+  </g>
+
+  <!-- 共享状态 -->
+  <rect x="560" y="218" width="220" height="148" rx="16" fill="url(#state)" stroke="#4b7db7" stroke-width="1.5"/>
+  <g font-family="'Segoe UI', 'Microsoft YaHei', sans-serif">
+    <text x="580" y="254" fill="#ffffff" font-size="17" font-weight="700">共享电量状态</text>
+    <text x="580" y="282" fill="#b8cae4" font-size="13">电量 % · 充电状态</text>
+    <text x="580" y="304" fill="#b8cae4" font-size="13">数据来源 · 更新时间</text>
+    <text x="580" y="326" fill="#8fa6c6" font-size="12">单实例互斥 · 原子更新</text>
+    <rect x="580" y="336" width="180" height="18" rx="9" fill="#0d1a2f" stroke="#3c5b84"/>
+    <text x="670" y="349" text-anchor="middle" fill="#9fc3ec" font-size="10.5" font-family="Consolas, 'Cascadia Code', monospace">仅允许官方查询单帧写入</text>
+  </g>
+
+  <!-- UI / 系统集成 -->
+  <g font-family="'Segoe UI', 'Microsoft YaHei', sans-serif">
+    <rect x="820" y="146" width="240" height="80" rx="14" fill="#15233b" stroke="#2d4466"/>
+    <text x="840" y="177" fill="#f2f7ff" font-size="16" font-weight="700">托盘图标</text>
+    <text x="840" y="200" fill="#9fb3ce" font-size="12">32×32 软件光栅 GDI 绘制</text>
+
+    <rect x="820" y="246" width="240" height="66" rx="14" fill="#15233b" stroke="#2d4466"/>
+    <text x="840" y="274" fill="#f2f7ff" font-size="16" font-weight="700">Tooltip 悬停提示</text>
+    <text x="840" y="296" fill="#9fb3ce" font-size="12">百分比 · 充电 · 数据来源</text>
+
+    <rect x="820" y="332" width="240" height="92" rx="14" fill="#15233b" stroke="#2d4466"/>
+    <text x="840" y="362" fill="#f2f7ff" font-size="16" font-weight="700">右键菜单与气泡</text>
+    <text x="840" y="385" fill="#9fb3ce" font-size="12">刷新 · 状态 · 退出</text>
+    <text x="840" y="405" fill="#9fb3ce" font-size="12">低电量（≤20%）提醒</text>
+
+    <rect x="820" y="448" width="240" height="64" rx="14" fill="#15233b" stroke="#2d4466"/>
+    <text x="840" y="474" fill="#f2f7ff" font-size="15" font-weight="700">计划任务 MouseBatteryTray</text>
+    <text x="840" y="496" fill="#9fb3ce" font-size="12">登录自启 · 系统唤醒</text>
+  </g>
+
+  <!-- 连线 -->
+  <g fill="none" stroke-width="2" stroke-linecap="round">
+    <!-- 蓝牙源 -> 蓝牙线程 -->
+    <path d="M260 198 H300" stroke="#38bdf8" marker-end="url(#arrow-blue)"/>
+    <!-- 2.4G -> 监听 -->
+    <path d="M260 314 H300" stroke="#3cb44b" marker-end="url(#arrow-green)"/>
+    <!-- 查询 -> 接收器 -->
+    <path d="M300 413 H260" stroke="#f0b41e" marker-end="url(#arrow-amber)"/>
+    <text x="266" y="440" text-anchor="middle" fill="#d8c58f" font-family="'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11">写入查询帧</text>
+
+    <!-- 采集 -> 共享 -->
+    <path d="M520 200 C540 200 540 244 560 244" stroke="#38bdf8" marker-end="url(#arrow-blue)"/>
+    <path d="M520 314 C540 314 540 302 560 302" stroke="#3cb44b" marker-end="url(#arrow-green)"/>
+    <path d="M520 413 C542 413 542 348 560 348" stroke="#3cb44b" stroke-dasharray="6 7" marker-end="url(#arrow-green)"/>
+
+    <!-- 共享 -> UI -->
+    <path d="M780 252 C800 252 800 186 820 186" stroke="#9fb0c9" marker-end="url(#arrow-slate)"/>
+    <path d="M780 284 H820" stroke="#9fb0c9" marker-end="url(#arrow-slate)"/>
+    <path d="M780 330 C800 330 800 378 820 378" stroke="#9fb0c9" marker-end="url(#arrow-slate)"/>
+
+    <!-- 计划任务 -> 主动查询 -->
+    <path d="M820 480 C700 480 640 452 520 416" stroke="#9fb0c9" stroke-dasharray="7 7" marker-end="url(#arrow-slate)"/>
+    <text x="672" y="474" fill="#7f95b4" font-family="'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" text-anchor="middle">系统唤醒触发</text>
+  </g>
+
+  <!-- 图例 -->
+  <g font-family="'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12">
+    <line x1="44" y1="540" x2="70" y2="540" stroke="#38bdf8" stroke-width="3"/>
+    <text x="78" y="544" fill="#a9bad3">蓝牙通道</text>
+    <line x1="174" y1="540" x2="200" y2="540" stroke="#3cb44b" stroke-width="3"/>
+    <text x="208" y="544" fill="#a9bad3">2.4G 监听 / 回包</text>
+    <line x1="352" y1="540" x2="378" y2="540" stroke="#f0b41e" stroke-width="3"/>
+    <text x="386" y="544" fill="#a9bad3">唯一允许的写入操作</text>
+    <line x1="558" y1="540" x2="584" y2="540" stroke="#9fb0c9" stroke-width="3" stroke-dasharray="6 5"/>
+    <text x="592" y="544" fill="#a9bad3">系统事件 / UI 更新</text>
+  </g>
+</svg>
