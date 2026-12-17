@@ -1,0 +1,9 @@
+# 运行日志
+*.log
+*.log.*
+
+# 编译产物（源码入库，exe 不入库）
+*.exe
+
+# Rust 构建缓存
+rust/target/
